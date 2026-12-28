@@ -58,6 +58,9 @@ impl FromStr for Person {
             return Err(ParsePersonError::BadLen);
         }
         let name = parts[0];
+        if name.is_empty() {
+            return Err(ParsePersonError::NoName);
+        }
         let age = parts[1]
             .parse::<usize>()
             .map_err(ParsePersonError::ParseInt)?;
